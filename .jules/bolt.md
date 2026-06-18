@@ -1,3 +1,6 @@
 ## 2024-05-24 - [Avoid synchronous file reading in Express controllers]
 **Learning:** [Using `fs.readFileSync` causes event loop starvation in Express server controllers during disk operations, blocking other concurrent requests.]
 **Action:** [Always replace synchronous file I/O operations with asynchronous methods like `fs.promises.readFile` to prevent event loop starvation and maintain server responsiveness.]
+## 2024-06-18 - [Avoid sequential independent database queries in controllers]
+**Learning:** [Running independent MongoDB queries sequentially (like `countDocuments` and `find`) causes waterfall execution, unnecessarily increasing total request latency.]
+**Action:** [Always group independent database queries in Express controllers using `Promise.all()` to execute them concurrently and improve response times.]
