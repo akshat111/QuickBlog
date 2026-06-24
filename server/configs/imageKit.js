@@ -1,10 +1,20 @@
 
 import ImageKit from "imagekit";
 
-var imagekit = new ImageKit({
-    publicKey : process.env.IMAGEKIT_PUBLIC_KEY,
-    privateKey : process.env.IMAGEKIT_PRIVATE_KEY,
-    urlEndpoint : process.env.IMAGEKIT_URL_ENDPOINT
-});
+const publicKey = process.env.IMAGEKIT_PUBLIC_KEY;
+const privateKey = process.env.IMAGEKIT_PRIVATE_KEY;
+const urlEndpoint = process.env.IMAGEKIT_URL_ENDPOINT;
+
+let imagekit = null;
+
+if (publicKey && privateKey && urlEndpoint) {
+    imagekit = new ImageKit({
+        publicKey,
+        privateKey,
+        urlEndpoint
+    });
+} else {
+    console.warn("ImageKit keys are missing. ImageKit will not be initialized.");
+}
 
 export default imagekit;

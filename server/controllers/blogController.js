@@ -17,6 +17,10 @@ export const addBlog = async (req,res)=> {
         // which can block other concurrent requests and significantly degrade server responsiveness.
         const fileBuffer = await fs.promises.readFile(imageFile.path)
 
+        if (!imagekit) {
+            return res.json({success: false, message: "ImageKit is not configured"});
+        }
+
         // Upload Image to ImageKits
         const response = await imagekit.upload({
             file : fileBuffer,
