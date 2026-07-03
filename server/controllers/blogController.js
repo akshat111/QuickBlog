@@ -18,6 +18,10 @@ export const addBlog = async (req,res)=> {
         const fileBuffer = await fs.promises.readFile(imageFile.path)
 
         // Upload Image to ImageKits
+        if (!imagekit) {
+            return res.json({success: false, message: "ImageKit configuration is missing. Cannot upload image."});
+        }
+
         const response = await imagekit.upload({
             file : fileBuffer,
             fileName : imageFile.originalname,
