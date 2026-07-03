@@ -13,6 +13,10 @@ export const addBlog = async (req,res)=> {
         if(!title || !description || !category || !imageFile){
             return res.json({success: false, message: "Missing field required"})
         }
+        if (!imagekit) {
+            return res.json({success: false, message: "ImageKit is not configured"});
+        }
+
         // Optimization: Use asynchronous readFile to prevent event loop starvation during disk operations,
         // which can block other concurrent requests and significantly degrade server responsiveness.
         const fileBuffer = await fs.promises.readFile(imageFile.path)
