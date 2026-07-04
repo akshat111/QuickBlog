@@ -69,10 +69,13 @@ export const getBlogByID = async (req,res) => {
 export const deleteBlogByID = async (req,res) => {
     try {
         const {id} = req.body;
-        await Blog.findByIdAndDelete(id)
 
-        //Delete the comment associated with the blog
-        await Comment.deleteMany({blog: id});
+        // Optimization: Run deletion queries concurrently to reduce execution time.
+        await Promise.all([
+            Blog.findByIdAndDelete(id),
+            //Delete the comment associated with the blog
+            Comment.deleteMany({blog: id})
+        ]);
 
         res.json({success: true, message: "Blog deleted successfully"})
     } catch (error) {
